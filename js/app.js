@@ -944,3 +944,20 @@ recompute();
 render();
 readShown().then(() => { updateReminders(); checkReminders(); });
 if (data.google.connected && G.available()) { sync = { s: 'auth', msg: '' }; refreshSyncChip(); }
+
+// Botón «Instalar Amapola»: aparece cuando el navegador permite instalarla.
+let installEvt = null;
+const installBtn = document.createElement('button');
+installBtn.className = 'install-btn';
+installBtn.type = 'button';
+installBtn.textContent = 'Instalar Amapola';
+installBtn.hidden = true;
+document.body.append(installBtn);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+installBtn.addEventListener('click', async () => {
+  if (!installEvt) return;
+  installEvt.prompt();
+  await installEvt.userChoice;
+  installEvt = null; installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });

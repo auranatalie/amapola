@@ -286,3 +286,6 @@ dialog.modal { width: min(92vw, 420px); border-radius: 24px }
   .actions { grid-template-columns: minmax(0, 1fr) }
   .bars li { grid-template-columns: 7em minmax(0, 1fr) 1.6em }
 }
+
+.install-btn { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 16px; z-index: 25; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--rojo-d); color: #fff; font: 600 15px var(--body); box-shadow: var(--shadow); cursor: pointer }
+.install-btn[hidden] { display: none }

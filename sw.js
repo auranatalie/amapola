@@ -1,5 +1,5 @@
 // Amapola — service worker: funciona sin internet y muestra recordatorios en segundo plano.
-const VERSION = 'amapola-v0.1.0';
+const VERSION = 'amapola-v0.1.1';
 const STATE = 'amapola-state';
 const FONTS = 'amapola-fonts';
 const SHELL = [
